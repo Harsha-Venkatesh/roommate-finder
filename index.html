@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harsha needs a roommate (you, probably)</title>
+<style>
+  :root{
+    --bg:#1a1410;
+    --bg2:#241a13;
+    --card:#2c1f16;
+    --brownie:#7b4a2d;
+    --brownie-lt:#b97a4e;
+    --cream:#f3e6d3;
+    --accent:#ffb454;
+    --mint:#7ad6a8;
+    --pink:#ff8a9b;
+    --muted:#b69b85;
+    --line:#3d2d22;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(circle at 20% 0%,#2a1d14,var(--bg) 60%);
+    color:var(--cream);
+    font-family:'Trebuchet MS',-apple-system,system-ui,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#1a1410}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0;border-bottom:1px dashed var(--line)}
+  h2{font-size:clamp(26px,5vw,38px);margin-bottom:8px;letter-spacing:-.5px}
+  .kicker{color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+
+  /* ---- HERO ---- */
+  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;border:none;position:relative}
+  .badge{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mint);margin-bottom:22px;width:fit-content}
+  .blink{animation:blink 1.4s steps(2,start) infinite}
+  @keyframes blink{to{opacity:.25}}
+  .hero h1{font-size:clamp(40px,9vw,82px);line-height:1.02;letter-spacing:-2px;margin-bottom:16px}
+  .hero h1 .pop{color:var(--accent);display:inline-block}
+  .tagline{font-size:clamp(18px,3vw,24px);color:var(--muted);min-height:1.6em}
+  .tagline b{color:var(--brownie-lt)}
+  .cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{cursor:pointer;border:none;font-family:inherit;font-size:16px;font-weight:bold;padding:14px 24px;border-radius:14px;transition:transform .12s ease,box-shadow .12s ease;text-decoration:none;display:inline-block}
+  .btn:active{transform:translateY(2px)}
+  .btn-main{background:var(--accent);color:#1a1410;box-shadow:0 6px 0 #c77f2e}
+  .btn-main:active{box-shadow:0 2px 0 #c77f2e}
+  .btn-ghost{background:transparent;color:var(--cream);border:2px solid var(--line)}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:13px;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  /* ---- STATS ---- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;transition:transform .15s}
+  .stat:hover{transform:translateY(-4px) rotate(-1deg)}
+  .stat .num{font-size:34px;font-weight:bold;color:var(--accent);display:block}
+  .stat .lbl{font-size:13px;color:var(--muted)}
+
+  /* ---- ABOUT ---- */
+  .about p{font-size:18px;margin-top:14px;color:#e3d2bd}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+  .chip span{margin-right:6px}
+
+  /* ---- GEEK FACT ---- */
+  .machine{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:22px;text-align:center}
+  .machine .screen{font-size:20px;min-height:90px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:12px;padding:20px;border:1px solid var(--line);color:var(--mint)}
+
+  /* ---- STORIES ---- */
+  .story{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:22px;position:relative;min-height:180px}
+  .story .tag{position:absolute;top:-12px;left:24px;background:var(--pink);color:#1a1410;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px}
+  .story h3{font-size:22px;margin-bottom:10px;margin-top:6px}
+  .story p{color:#e3d2bd;font-size:17px}
+
+  /* ---- MEDIA ---- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:22px}
+  .gallery img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:1px solid var(--line);transition:transform .2s}
+  .gallery img:hover{transform:scale(1.04) rotate(1deg)}
+  .ph{display:flex;align-items:center;justify-content:center;height:180px;background:var(--card);border:2px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+  video{width:100%;border-radius:16px;border:1px solid var(--line);margin-top:22px;background:#000}
+
+  /* ---- QUIZ ---- */
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:22px}
+  .q{margin-bottom:22px}
+  .q.hidden{display:none}
+  .q p{font-size:19px;margin-bottom:14px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{cursor:pointer;background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;transition:.12s;text-align:left;color:var(--cream);font-family:inherit}
+  .opt:hover{border-color:var(--brownie-lt);transform:translateX(4px)}
+  .bar{height:8px;background:var(--bg);border-radius:999px;overflow:hidden;margin-bottom:22px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+  .result{text-align:center;display:none}
+  .result.show{display:block}
+  .result .score{font-size:64px;font-weight:bold;color:var(--accent)}
+  .result h3{font-size:24px;margin:6px 0 12px}
+  .result p{color:#e3d2bd;font-size:17px}
+
+  /* ---- LOOKING FOR ---- */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:620px){.twocol{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .panel h3{margin-bottom:12px;font-size:20px}
+  .panel ul{list-style:none}
+  .panel li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:16px}
+  .panel li:last-child{border:none}
+  .green h3{color:var(--mint)}
+  .red h3{color:var(--pink)}
+
+  /* ---- CONTACT ---- */
+  .contact{text-align:center}
+  .contact .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+  .heart{color:var(--pink)}
+
+  /* confetti */
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:99;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="badge"><span class="blink">●</span> STATUS: actively hunting a roommate · Stony Brook, NY</span>
+    <h1>Hi, I'm <span class="pop">Harsha</span>.<br/>Let's split rent.</h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="cta-row">
+      <a href="#quiz" class="btn btn-main">Are we compatible? →</a>
+      <a href="#contact" class="btn btn-ghost">Skip to contact</a>
+    </div>
+    <div class="scroll-hint">scroll, there's a lot ↓</div>
+  </header>
+
+  <!-- STATS -->
+  <section>
+    <span class="kicker">By the numbers</span>
+    <h2>The stat block</h2>
+    <div class="stats">
+      <div class="stat"><span class="num" data-to="8">0</span><span class="lbl">countries visited</span></div>
+      <div class="stat"><span class="num" data-to="1">0</span><span class="lbl">cloud kitchen (brownies 🍫)</span></div>
+      <div class="stat"><span class="num">0</span><span class="lbl">cigarettes, ever</span></div>
+      <div class="stat"><span class="num" data-to="3">0</span><span class="lbl">AM hotel manhunts</span></div>
+      <div class="stat"><span class="num">∞</span><span class="lbl">stories on standby</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <span class="kicker">The human</span>
+    <h2>Who you'd be living with</h2>
+    <p>I'm Harsha — heading to <b>Stony Brook University</b> for a Master's in Computer Engineering. I keep things clean and organised (my mom disagrees, she's wrong). I'm the social one: I'll have a story for every occasion and I <i>will</i> eventually convince you we should build a SaaS startup together.</p>
+    <p>Our place is going to be the one our friends want to crash at. I cook like a pro, I bake even better, and I'm trying to stay fit so we'll balance the brownies with the gym. Probably.</p>
+    <div class="chips">
+      <div class="chip"><span>🥚</span>Eggetarian</div>
+      <div class="chip"><span>🚭</span>Non-smoker</div>
+      <div class="chip"><span>🍷</span>Very occasional drink</div>
+      <div class="chip"><span>🧹</span>Clean &amp; organised</div>
+      <div class="chip"><span>👨‍🍳</span>Pro cook + baker</div>
+      <div class="chip"><span>💪</span>Gym-ish</div>
+      <div class="chip"><span>🧠</span>Random geeky facts</div>
+      <div class="chip"><span>✈️</span>Traveler</div>
+    </div>
+  </section>
+
+  <!-- GEEK FACT MACHINE -->
+  <section>
+    <span class="kicker">Warning: this happens at dinner</span>
+    <h2>The random geeky fact machine</h2>
+    <div class="machine">
+      <div class="screen" id="factScreen">Press the button. I do this in real life, unprompted.</div>
+      <button class="btn btn-main" style="margin-top:18px" onclick="newFact()">Hit me with a fact 🧠</button>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section>
+    <span class="kicker">There's always a story</span>
+    <h2>Story roulette</h2>
+    <div class="story">
+      <span class="tag" id="storyTag">TRUE STORY</span>
+      <h3 id="storyTitle"></h3>
+      <p id="storyBody"></p>
+    </div>
+    <button class="btn btn-ghost" style="margin-top:18px" onclick="newStory()">Tell me another one 🎲</button>
+  </section>
+
+  <!-- GALLERY -->
+  <section>
+    <span class="kicker">Receipts</span>
+    <h2>Photos</h2>
+    <p style="color:var(--muted)">A few of me, in the wild.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- VIDEO -->
+  <section>
+    <span class="kicker">Exhibit A: I can actually cook</span>
+    <h2>Making tres leches 🍰</h2>
+    <p style="color:var(--muted)">This is your future roommate. Yes, you get to eat it.</p>
+    <video id="vid" controls muted playsinline poster="">
+      <source src="assets/video-1.mp4" type="video/mp4" />
+    </video>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <span class="kicker">The real test</span>
+    <h2>Are we compatible? 🤝</h2>
+    <div class="quiz">
+      <div class="bar"><i id="bar"></i></div>
+      <div id="questions"></div>
+      <div class="result" id="result">
+        <div class="score" id="scoreNum">0%</div>
+        <h3 id="scoreTitle"></h3>
+        <p id="scoreMsg"></p>
+        <button class="btn btn-ghost" style="margin-top:20px" onclick="restartQuiz()">Retake ↻</button>
+        <a href="#contact" class="btn btn-main" style="margin-top:20px">Let's talk →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section>
+    <span class="kicker">In my own words</span>
+    <h2>I also write 📝</h2>
+    <p style="color:#e3d2bd;font-size:18px;margin-top:6px">Travel, geeky tangents, half-baked startup ideas, fully-baked brownies. If you want to know how my brain works before signing a lease with it, start here.</p>
+    <a href="https://treasure-porter-515.notion.site/Hmmmmmm-6df16114994a46b899af1266c7549e2f" target="_blank" rel="noopener" class="btn btn-main" style="margin-top:22px">Read my blog →</a>
+  </section>
+
+  <!-- LOOKING FOR -->
+  <section>
+    <span class="kicker">House rules</span>
+    <h2>What I'm looking for</h2>
+    <div class="twocol">
+      <div class="panel green">
+        <h3>✅ Green flags</h3>
+        <ul>
+          <li>Roughly tidy / not raising a science experiment in the sink</li>
+          <li>Down for the occasional dinner I cook</li>
+          <li>Cool with friends crashing sometimes</li>
+          <li>Communicates instead of passive-aggressive sticky notes</li>
+          <li>Has their own stories too</li>
+        </ul>
+      </div>
+      <div class="panel red">
+        <h3>🚩 Dealbreakers</h3>
+        <ul>
+          <li>Smoking indoors</li>
+          <li>Letting dishes evolve sentience</li>
+          <li>Ghosting on rent / bills</li>
+          <li>"I'll do it later" (forever)</li>
+          <li>Refusing to try the brownies (suspicious)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <span class="kicker">Slide in</span>
+    <h2>Let's split rent 🏠</h2>
+    <p style="color:var(--muted);max-width:520px;margin:10px auto 0">If we matched above 60%, it's basically destiny. If not, retake it until we do.</p>
+    <div class="links">
+      <!-- TODO: replace # with real links -->
+      <a href="mailto:harshavenkatesh2324@gmail.com?subject=Roommate%20at%20Stony%20Brook%20%F0%9F%8F%A0&body=Hey%20Harsha%2C%20I%20took%20the%20quiz%20and..." class="btn btn-main">📧 Email me</a>
+      <a href="https://www.instagram.com/hars._.a/" target="_blank" rel="noopener" class="btn btn-ghost">📷 Instagram</a>
+      <a href="https://wa.me/918296444590?text=Hey%20Harsha%2C%20saw%20your%20roommate%20site%20%F0%9F%91%8B" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp</a>
+      <a href="https://treasure-porter-515.notion.site/Hmmmmmm-6df16114994a46b899af1266c7549e2f" target="_blank" rel="noopener" class="btn btn-ghost">✍️ Read my blog</a>
+    </div>
+  </section>
+
+  <footer>
+    Built with <span class="heart">♥</span>, brownies, and an unsolicited SaaS pitch · Harsha Venkatesh
+  </footer>
+
+</div>
+
+<script>
+  /* ---- TAGLINE TYPER ---- */
+  const taglines = [
+    "I cook, I bake, I tell <b>way</b> too many stories.",
+    "Once got <b>banned from a hotel in Vietnam</b>. Ask me.",
+    "Will pitch you a <b>SaaS startup</b> by week two.",
+    "Run a <b>brownie cloud kitchen</b> back in Bangalore 🍫",
+    "8 countries deep, <b>locking in</b> for the masters grind.",
+    "Our apartment = where <b>everyone wants to crash</b>."
+  ];
+  let tIdx=0, cIdx=0, deleting=false;
+  const tEl=document.getElementById('tagline');
+  function type(){
+    const full=taglines[tIdx];
+    // strip tags for typing length but render with tags
+    const plain=full.replace(/<[^>]+>/g,'');
+    cIdx += deleting?-1:1;
+    const slice=plain.slice(0,cIdx);
+    // re-wrap bold portion if present — simple: render plain while typing, full when complete
+    tEl.innerHTML = (cIdx===plain.length)? full : slice + '<span class="blink">▌</span>';
+    let delay=deleting?35:55;
+    if(!deleting && cIdx===plain.length){delay=1900;deleting=true;}
+    else if(deleting && cIdx===0){deleting=false;tIdx=(tIdx+1)%taglines.length;delay=300;}
+    setTimeout(type,delay);
+  }
+  type();
+
+  /* ---- COUNT UP STATS ---- */
+  function countUp(){
+    document.querySelectorAll('.num[data-to]').forEach(el=>{
+      const to=+el.dataset.to;let n=0;
+      const step=Math.max(1,Math.round(to/20));
+      const iv=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(iv);}el.textContent=n;},40);
+    });
+  }
+  let counted=false;
+  window.addEventListener('scroll',()=>{
+    const s=document.querySelector('.stats');
+    if(!counted && s.getBoundingClientRect().top<window.innerHeight-80){counted=true;countUp();}
+  });
+
+  /* ---- GEEK FACTS ---- */
+  const facts=[
+    "Honey never spoils — archaeologists found 3,000-year-old honey in Egyptian tombs, still edible.",
+    "Octopuses have three hearts and blue blood. Two hearts pump to the gills, one to the body.",
+    "A day on Venus is longer than its year. It rotates slower than it orbits the Sun.",
+    "Bananas are berries, but strawberries technically aren't. Botany is chaos.",
+    "The first computer 'bug' was a literal moth stuck in a Harvard relay in 1947.",
+    "Bubble wrap was originally invented as textured wallpaper. It failed at that.",
+    "Sharks are older than trees. They've existed for ~400 million years.",
+    "There are more possible chess games than atoms in the observable universe.",
+    "Hot water can freeze faster than cold water under some conditions — the Mpemba effect.",
+    "Wombat poop is cube-shaped, so it doesn't roll away. Evolution, showing off."
+  ];
+  function newFact(){
+    const el=document.getElementById('factScreen');
+    el.style.opacity=0;
+    setTimeout(()=>{el.textContent=facts[Math.floor(Math.random()*facts.length)];el.style.opacity=1;},150);
+  }
+  document.getElementById('factScreen').style.transition='opacity .15s';
+
+  /* ---- STORIES ---- */
+  const stories=[
+    {tag:"TRUE STORY",title:"The 3 AM Vietnam Watch Hunt",body:"Me and my friends convinced a guy in our group that he'd lost his watch. We then 'helped' him search the entire hotel at 3 AM. We got banned. Worth it. He still hasn't fully forgiven us."},
+    {tag:"INEVITABLE",title:"The SaaS Pitch",body:"Give me 48 hours of cohabitation and I will, unprompted, explain why we should build a startup. There will be a whiteboard. There may be a deck. You've been warned."},
+    {tag:"CERTIFIED",title:"The Brownie Empire",body:"I run a cloud kitchen out of Bangalore built on brownies. Yes, you'll be a taste-tester. No, this is not negotiable. It's a perk."},
+    {tag:"FILE UNDER: NERD",title:"The Dinner Table Fact Drops",body:"You'll be mid-bite and I'll go 'did you know octopuses have three hearts.' I can't stop it. Nobody asked. Everybody learns."}
+  ];
+  let sIdx=-1;
+  function newStory(){
+    let n;do{n=Math.floor(Math.random()*stories.length)}while(n===sIdx&&stories.length>1);sIdx=n;
+    const s=stories[n];
+    document.getElementById('storyTag').textContent=s.tag;
+    document.getElementById('storyTitle').textContent=s.title;
+    document.getElementById('storyBody').textContent=s.body;
+  }
+  newStory();
+
+  /* ---- GALLERY (auto-hide missing) ---- */
+  const g=document.getElementById('gallery');
+  for(let i=1;i<=6;i++){
+    const img=new Image();
+    img.src='assets/harsha-'+i+'.jpg';
+    img.alt='Harsha photo '+i;
+    img.onerror=()=>{
+      const ph=document.createElement('div');
+      ph.className='ph';ph.textContent='assets/harsha-'+i+'.jpg';
+      img.replaceWith(ph);
+    };
+    g.appendChild(img);
+  }
+  // video: always 2x, always muted
+  const vid=document.getElementById('vid');
+  function lockVideo(){vid.playbackRate=2;vid.muted=true;}
+  vid.addEventListener('loadedmetadata',lockVideo);
+  vid.addEventListener('play',lockVideo);
+  vid.addEventListener('ratechange',()=>{if(vid.playbackRate!==2)vid.playbackRate=2;});
+  vid.addEventListener('volumechange',()=>{if(!vid.muted)vid.muted=true;});
+  lockVideo();
+
+  /* ---- QUIZ ---- */
+  const quiz=[
+    {q:"It's 1 AM. Friends want to come over. You:",opts:[["Open door, start the kettle",10],["Sure, but keep it chill",7],["Hard no, it's a weeknight",3]]},
+    {q:"The kitchen sink situation:",opts:[["Spotless, dishes done daily",10],["Cleaned every couple days",7],["...there's a system, trust me",2]]},
+    {q:"I just offered you a fresh brownie. You:",opts:[["YES. Always yes.",10],["Sure, why not",7],["I don't really do sweets",1]]},
+    {q:"I start pitching a startup idea at dinner. You:",opts:[["Grab a marker, let's build it",10],["I'll listen and poke holes",8],["Please let me eat in peace",4]]},
+    {q:"Your ideal weekend energy:",opts:[["Cook, host, go out, adventure",10],["Mix of social and recharge",8],["Lights off, do not perceive me",5]]}
+  ];
+  let qIdx=0,score=0,maxScore=quiz.length*10;
+  const qWrap=document.getElementById('questions');
+  function renderQ(){
+    const item=quiz[qIdx];
+    document.getElementById('bar').style.width=(qIdx/quiz.length*100)+'%';
+    qWrap.innerHTML='<div class="q"><p><b>'+(qIdx+1)+'/'+quiz.length+'</b> · '+item.q+'</p><div class="opts">'+
+      item.opts.map((o,i)=>'<button class="opt" onclick="answer('+o[1]+')">'+o[0]+'</button>').join('')+'</div></div>';
+  }
+  function answer(pts){
+    score+=pts;qIdx++;
+    if(qIdx<quiz.length){renderQ();}
+    else{showResult();}
+  }
+  function showResult(){
+    document.getElementById('bar').style.width='100%';
+    qWrap.innerHTML='';
+    const pct=Math.round(score/maxScore*100);
+    const r=document.getElementById('result');r.classList.add('show');
+    let title,msg;
+    if(pct>=85){title="Soulmate roommate 💍";msg="This is borderline alarming. Email me before someone else does.";burst();}
+    else if(pct>=65){title="Strong match 🔥";msg="We'd genuinely vibe. The brownies seal it. Let's talk.";burst();}
+    else if(pct>=45){title="Workable 🤔";msg="We'd figure it out — a few house rules and we're golden.";}
+    else{title="Chaos pairing 😅";msg="Honestly might make a great story. Retake it and lie a little.";}
+    let n=0;const iv=setInterval(()=>{n+=3;if(n>=pct){n=pct;clearInterval(iv);}document.getElementById('scoreNum').textContent=n+'%';},25);
+    document.getElementById('scoreTitle').textContent=title;
+    document.getElementById('scoreMsg').textContent=msg;
+  }
+  function restartQuiz(){qIdx=0;score=0;document.getElementById('result').classList.remove('show');renderQ();}
+  renderQ();
+
+  /* ---- CONFETTI ---- */
+  function burst(){
+    const colors=['#ffb454','#7ad6a8','#ff8a9b','#b97a4e'];
+    for(let i=0;i<40;i++){
+      const c=document.createElement('div');c.className='confetti';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=colors[i%colors.length];
+      c.style.transform='rotate('+Math.random()*360+'deg)';
+      document.body.appendChild(c);
+      const fall=900+Math.random()*900;
+      c.animate([{top:'-10px',opacity:1},{top:'100vh',opacity:.2}],{duration:fall,easing:'ease-in'});
+      setTimeout(()=>c.remove(),fall);
+    }
+  }
+</script>
+</body>
+</html>
